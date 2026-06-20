@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Khawaja Pack ERP",
+  "description": "Complete professional ERP, accounting, sales tax (18%), and WHT (5.5%) management system for Khawaja Pack, with ledger reporting and inventory tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

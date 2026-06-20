@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-primary-brand: var(--primary-color);
+}
+
+:root {
+  --primary-color: #1e3a8a;
+  --font-density: 1.0;
+}
+
+body {
+  color: var(--primary-color);
+  font-size: calc(1rem * var(--font-density));
+}
+
+/* Custom Scrollbars for Desktop App Feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1; /* slate-300 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8; /* slate-400 */
+}
+
+/* Print Media Overrides */
+@media print {
+  @page {
+    margin: 0.8cm;
+  }
+  
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background-color: white !important;
+  }
+  
+  /* Automatically hide navigation and sidebars */
+  header, nav, aside, .sidebar, .print-hide, .print\:hidden {
+    display: none !important;
+  }
+  
+  /* Explicitly force visibility for printable branding elements */
+  .print-header, .branding-logo {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  /* Ensure dynamic documents expand neatly */
+  .printing-layout, .printable-content-a4 {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+}
+
+/* High Contrast Mode Accessibilities */
+html.high-contrast {
+  --primary-color: #000000 !important;
+  --color-primary-brand: #000000 !important;
+  filter: contrast(1.4) saturate(1.1) !important;
+}
+html.high-contrast body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+html.high-contrast input, 
+html.high-contrast select, 
+html.high-contrast textarea,
+html.high-contrast button {
+  border-color: #000000 !important;
+  color: #000000 !important;
+}
+html.high-contrast .bg-slate-50, 
+html.high-contrast .bg-slate-100, 
+html.high-contrast .bg-slate-200 {
+  background-color: #f8fafc !important;
+  border-color: #000000 !important;
+}
+html.high-contrast a, 
+html.high-contrast button:not(.bg-blue-700):not(.bg-emerald-50) {
+  text-decoration: underline;
+}
+
